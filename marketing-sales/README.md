@@ -34,7 +34,6 @@ Act like a market analyst. Based on current online trends, list 20 niches where 
 
 ## Validation Checklist
 
-* [ ] Audience segment explicitly identified?
 * [ ] Core problem causes measurable friction (financial, operational, or emotional)?
 * [ ] Validated existing digital products in this ecosystem?
 

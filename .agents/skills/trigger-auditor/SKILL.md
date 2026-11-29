@@ -15,7 +15,7 @@ Audit only. Do not modify files.
 
 ## Workflow
 1. Run `python3 _scripts/check_triggers.py -v` (add `--warn-all` for overlaps protected by `word: true`).
-2. Run the lint script on any package the audit flags.
+2. Run the lint script on the flagged package's match files (`<package-dir>/package.yml` and extra match `.yml`, never `_manifest.yml`).
 3. For each failure, name the conflicting triggers and packages, then give the smallest fix: add `word: true`, make labels distinct for an allowed duplicate, or rename the newer trigger.
 
 ## Report

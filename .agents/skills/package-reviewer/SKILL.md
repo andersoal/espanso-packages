@@ -18,7 +18,7 @@ Review only. Do not modify files.
    - `_manifest.yml` `version` bumped correctly; `name` equals the directory name.
    - `README.md` lists all added, renamed, or removed triggers.
 3. Run:
-   - `python3 .agents/skills/espanso-trigger-creator/scripts/lint_espanso_yaml.py <package-dir>`
+   - `python3 .agents/skills/espanso-trigger-creator/scripts/lint_espanso_yaml.py <package-dir>/package.yml` (match files only: `<package-dir>/package.yml` and any extra match `.yml`; never `_manifest.yml`, the linter rejects it)
    - `python3 _scripts/check_triggers.py`
 
 ## Report

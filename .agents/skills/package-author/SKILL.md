@@ -19,7 +19,7 @@ Work on exactly one package directory per run.
 3. Bump `_manifest.yml` `version` per the versioning rule, in the same change.
 4. Update `README.md` so it lists every trigger.
 5. Validate:
-   - `python3 .agents/skills/espanso-trigger-creator/scripts/lint_espanso_yaml.py <package-dir>`
+   - `python3 .agents/skills/espanso-trigger-creator/scripts/lint_espanso_yaml.py <package-dir>/package.yml` (match files only: `<package-dir>/package.yml` and any extra match `.yml`; never `_manifest.yml`, the linter rejects it)
    - `python3 _scripts/check_triggers.py`
 6. Fix what either reports for your package.
 

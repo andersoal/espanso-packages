@@ -37,7 +37,7 @@ def main():
         print(
             "\nFix (Windows): enable Developer Mode, then run\n"
             "  git config core.symlinks true\n"
-            "  git rm --cached -r . -q && git reset --hard\n"
+            "  git checkout HEAD -- <each failing path above>\n"
             "or re-clone with: git clone -c core.symlinks=true <url>"
         )
         return 1

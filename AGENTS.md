@@ -26,6 +26,22 @@ Whenever any modification, addition, or deletion is made to files within a packa
 
 ---
 
+## Cross-Harness Symlinks (Windows Check)
+
+`.agent` is a git symlink to `.agents` (Antigravity reads `.agent/`, other harnesses read `.agents/`). On Windows, a checkout without symlink support turns `.agent` into a plain text file, and agents silently lose the skills, rules, and workflows.
+
+**Before relying on `.agent/` or `.agents/` on Windows, run:**
+
+```
+python _scripts/check_symlinks.py
+```
+
+- Exit `0`: every tracked symlink resolves to a real directory.
+- Non-zero: a symlink was checked out as a plain file. Enable Developer Mode, set `git config core.symlinks true`, and re-checkout (or re-clone with `-c core.symlinks=true`). Until then, read `.agents/` directly and never edit `.agent`.
+- Edit files only under `.agents/`, never through `.agent/`, so changes land in one place.
+
+---
+
 ## Package Structure & Specification (Official Docs Standard)
 
 All packages in this repository must conform to the official Espanso package specification (`https://espanso.org/docs/packages/package-specification/`):

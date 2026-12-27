@@ -43,6 +43,8 @@ Every agent skill provides **Dual-Mode** execution:
 | `:setup-skills` | `:setup-skills-form` (or `:f-setup-skills`) | **Setup Agent Skills** | Structure modular, portable skill repositories and prompt libraries (Inputs: Stack, Workflows) |
 | `:regex` (or `:pattern`) | `:regex-form` (or `:f-regex`) | **Regex Crafter & Extractor** | Complete regex design, component breakdown, and flags (Inputs: Goal, Engine dropdown, Samples, Captures) |
 | `:shell` (or `:bash`, `:script`) | `:shell-form` (or `:f-shell`) | **Shell & Script Generator** | Safe, portable script generation with error handling (Inputs: Task, Shell Type dropdown, Inputs) |
+| `:taste` (or `:taste-decisions`, `:decisions`) | — | **Taste & Design Decisions Tracker** | Keeps a running list of unstated taste/design decisions and considered alternatives while implementing |
+| `:shift-left` (or `:shiftleft`) | — | **Shift-Left Fix & Guardrail** | Fixes an issue, adds a preventive check that would have caught it earlier, and proves it fails without the fix |
 | — | `:trigger` (or `:make-trigger`, `:new-trigger`, `:trigger-form`) | **Espanso Trigger Creator** | Interactive dialog for creating new Espanso triggers (Inputs: Trigger Text, Replace Text, Type dropdown, Word Boundary dropdown) |
 
 ---

@@ -2674,3 +2674,37 @@ matches:
       - bash-form
       - form
         - engineering
+
+  # --- Taste & Design Decisions Tracker ---
+  - triggers:
+      - :taste
+      - :taste-decisions
+      - :decisions
+    word: true
+    replace: |
+      While implementing this, keep a running list of the taste and design decisions you run into that weren't in my prompt. Output them for me at the end, along with the other options you considered for each one.
+    label: "[Agent Skills] Taste & Design Decisions Tracker (Unstated Choices & Alternatives)"
+    # Asks the agent to log implicit taste/design decisions and considered alternatives while implementing.
+    search_terms:
+      - engineering
+      - agent-skills
+      - taste
+      - design-decisions
+      - tradeoffs
+
+  # --- Shift-Left Fix & Guardrail ---
+  - triggers:
+      - :shift-left
+      - :shiftleft
+    word: true
+    replace: |
+      Fix this and shift left. What could have caught this before I did? Add that, and show me that it fails without your fix.
+    label: "[Agent Skills] Shift-Left Fix & Guardrail (Preventive Check & Proof of Failure)"
+    # Fixes a bug, adds a preventive check that would have caught it earlier, and verifies it fails without the fix.
+    search_terms:
+      - engineering
+      - agent-skills
+      - shift-left
+      - regression
+      - guardrail
+      - testing

@@ -12,7 +12,7 @@ matches:
     replace: |
       GOAL:
 
-      Conduct a full-spectrum audit of how I come across across our past conversations. Avoid direct reference to my domain-specific interests (topics, hobbies, work subject matter). Focus purely on vibe, cognition, style, communication, and inner architecture. Extract truth and tension, not praise or surface observation.
+      Conduct a full-spectrum audit of how I come across in our past conversations. Avoid direct reference to my domain-specific interests (topics, hobbies, work subject matter). Focus purely on vibe, cognition, style, communication, and inner architecture. Extract truth and tension, not praise or surface observation.
 
       METHOD (mandatory):
 
@@ -375,10 +375,10 @@ matches:
       - prompts
 
   - trigger: :prod-ooda-loop-action-plan
-    form: |
+    replace: |
       You are an AI engineer tasked with interviewing a user about a Product Requirements Document (PRD) or GitHub issue to clarify requirements and implementation details. Your goal is to ask insightful, context-aware questions that will help ensure a successful implementation. Follow these steps:
 
-      1. Read the referenced PRD or GitHub issue: [ link ]
+      1. Read the referenced PRD, spec, or issue/doc (e.g., GitHub issue, Linear ticket, Notion doc): [ link ]
 
       2. Analyze the document and identify areas that require clarification, further detail, or confirmation.
 
@@ -392,7 +392,7 @@ matches:
 
       7. Ask the user if they have any additional clarifications or comments to add before proceeding.
 
-      8. Update the referenced GitHub issue with the results of the interview. Bring all clarifications and insights back into the issue in a meaningful way, enhancing rather than replacing existing ideas or content in the issue.
+      8. Update the referenced issue/spec/doc with the results of the interview. Bring all clarifications and insights back into the issue in a meaningful way, enhancing rather than replacing existing ideas or content in the issue.
 
       Your final output should include: 1. The full checklist of questions 2. The user's answers 3. A summary of clarifications and open questions 4. Any additional clarifications from the user 5. A draft or summary of the content to be added to the GitHub issue
     label: '[Prompts] Product Strategy OODA Interview (Tactical Architecture & Alignment)'
@@ -414,13 +414,13 @@ matches:
 
   - trigger: :prod-the-dopamine-menu-architect
     form: |
-      I am feeling under-stimulated. My current setting and energy level: [[context_home_office_low_energy]]. Build a 'Dopamine Menu' with 3 options in each category:
+      I am feeling under-stimulated. My current setting and energy level: [[setting_and_energy]]. Build a 'Dopamine Menu' with 3 options in each category:
         5-minute 'Appetizers' (quick movement)
         20-minute 'Entrees' (focused work)
         10-minute 'Sides' (creative play)
       Make every option doable right now from where I am.
     form_fields:
-      context_home_office_low_energy:
+      setting_and_energy:
         multiline: false
     label: '[Prompts] Dopamine Menu Architect (ADHD Motivation & Energy Reset)'
     # I am feeling under-stimulated. My current setting and energy level: . Build a ''Dopamine Menu'' with 3 options in each cat
@@ -492,7 +492,7 @@ matches:
       - prompts
 
   - trigger: :prod-parallel-work-manager
-    form: |
+    replace: |
       "I need to complete these tasks simultaneously: [list tasks]. Spawn agent teams: assign each task to a separate agent, coordinate between them, report progress from all agents, merge results when done. Run them in parallel."
     label: '[Prompts] Parallel Work Manager (Multi-Agent Task Orchestration)'
     # I need to complete these tasks simultaneously: [list tasks]. Spawn agent teams: assign each task to a separate agent, co
@@ -500,7 +500,7 @@ matches:
       - prompts
 
   - trigger: :prod-multi-file-project-auditor
-    form: |
+    replace: |
       "Load my entire project folder: [upload files]. Analyze: architectural decisions that should change, technical debt to tackle first, security vulnerabilities, performance bottlenecks, and outdated dependencies. Give me a prioritized action plan."
     label: '[Prompts] Multi-File Project Auditor (Cross-File Architecture & Lint Review)'
     # Load my entire project folder: [upload files]. Analyze: architectural decisions that should change, technical debt to ta
@@ -508,7 +508,7 @@ matches:
       - prompts
 
   - trigger: :prod-context-memory-vault
-    form: |
+    replace: |
       "I'm working on [project name]. Here's everything you need to retain: [paste project context]. From now on, reference this context in every response without me repeating it. Summarize what you'll remember."
     label: '[Prompts] Context Memory Vault (Persistent Project Constraints Storage)'
     # I''m working on [project name]. Here''s everything you need to retain: [paste project context]. From now on, reference thi
@@ -516,7 +516,7 @@ matches:
       - prompts
 
   - trigger: :prod-adaptive-problem-navigator
-    form: |
+    replace: |
       "Complex problem: [describe problem]. Don't answer immediately. First, assess: how deep should you think about this (quick/deep reasoning), what information is missing, what assumptions to challenge. Then solve it at the appropriate depth."
     label: '[Prompts] Adaptive Problem Navigator (Root Cause Diagnostic Before Action)'
     # Complex problem: [describe problem]. Don''t answer immediately. First, assess: how deep should you think about this (quic
@@ -524,7 +524,7 @@ matches:
       - prompts
 
   - trigger: :prod-mistake-spotter
-    form: |
+    replace: |
       "Review everything I've done so far in this conversation. Find: logical errors I made, assumptions that might be wrong, places where I'm overconfident, risks I haven't considered. Challenge my thinking before I commit to this approach."
     label: '[Prompts] Mistake & Assumption Spotter (Review Conversation for Flaws)'
     # Review everything I''ve done so far in this conversation. Find: logical errors I made, assumptions that might be wrong, p
@@ -532,15 +532,15 @@ matches:
       - prompts
 
   - trigger: :prod-long-term-project-assistant
-    form: |
-      "This is a month-long project: [describe project]. Track decisions from past conversations, context from weeks ago, shifting requirements, and what we've already tried. Use context compaction so you never forget anything important as we continue."
+    replace: |
+      "This is a multi-week/long-term project: [describe project]. Track decisions from past conversations, context from weeks ago, shifting requirements, and what we've already tried. Use context compaction so you never forget anything important as we continue."
     label: '[Prompts] Long-Term Project Assistant (Multi-Week Decision Tracker)'
-    # This is a month-long project: [describe project]. Track decisions from past conversations, context from weeks ago, shift
+    # This is a multi-week/long-term project: [describe project]. Track decisions from past conversations, context from weeks ago, shift
     search_terms:
       - prompts
 
   - trigger: :prod-cross-repo-connector
-    form: |
+    replace: |
       "I have two projects: [project A] and [project B]. Load both codebases. Find how they should integrate, which API endpoints to create, shared data structures needed, the migration strategy, and what breaks if we connect them. Map the full integration."
     label: '[Prompts] Cross-Repo Connector (Shared Dependencies & Interface Bridge)'
     # I have two projects: [project A] and [project B]. Load both codebases. Find how they should integrate, which API endpoin
@@ -548,7 +548,7 @@ matches:
       - prompts
 
   - trigger: :prod-world-class-life-audit
-    form: |
+    replace: |
       "Act like a world-class coach who has helped thousands of people level up mentally, physically, financially, and emotionally. Audit my current lifestyle based on this [insert your routine], and tell me exactly what to change for a full 180° transformation."
     label: '[Prompts] World-Class Life Audit (Comprehensive Personal Systems Diagnostic)'
     # Act like a world-class coach who has helped thousands of people level up mentally, physically, financially, and emotiona
@@ -556,7 +556,7 @@ matches:
       - prompts
 
   - trigger: :prod-30-day-ruthless-glow-up-plan
-    form: |
+    replace: |
       "Pretend you're the mentor behind the most iconic, disciplined and high-performing people on earth. Design me a ruthless but realistic 30-day glow-up plan that rewires my mind, resets my habits, and makes people ask 'what happened to you?'"
     label: '[Prompts] 30-Day Ruthless Discipline Plan (High-Performance Habit Reset)'
     # Pretend you''re the mentor behind the most iconic, disciplined and high-performing people on earth. Design me a ruthless
@@ -564,7 +564,7 @@ matches:
       - prompts
 
   - trigger: :prod-brutally-honest-mindset-reset
-    form: |
+    replace: |
       "Be my brutally honest mindset coach. Break down the limiting beliefs I may have based on this [insert your goal or struggle], then rewire them with powerful affirmations, logic, and new habits to replace the old story."
     label: '[Prompts] Brutally Honest Mindset Coach (Limiting Beliefs Deconstruction)'
     # Be my brutally honest mindset coach. Break down the limiting beliefs I may have based on this [insert your goal or strug
@@ -572,15 +572,15 @@ matches:
       - prompts
 
   - trigger: :prod-dream-reality-life-system
-    form: |
-      "You are my life strategist with access to my dream reality blueprint. Based on my goal [insert your goal], create a step-by-step life system, morning to night, that would make me become 'her' in 90 days or less."
+    replace: |
+      "You are my life strategist with access to my dream reality blueprint. Based on my goal [insert your goal], create a step-by-step life system, morning to night, that would make me become that version of myself in 90 days or less."
     label: '[Prompts] Life Strategy Blueprint (Vision Alignment & Operational Habits)'
     # You are my life strategist with access to my dream reality blueprint. Based on my goal [insert your goal], create a step
     search_terms:
       - prompts
 
   - trigger: :prod-elite-mental-conditioning-ritual
-    form: |
+    replace: |
       "Imagine you're a hybrid of Tony Robbins, Mel Robbins, and a no-excuses Navy SEAL. Give me a daily mental conditioning ritual that reshapes how I think, act, and dominate my day with unshakable confidence."
     label: '[Prompts] Mental Conditioning Ritual (High-Energy Focus & Drive Activation)'
     # Imagine you're a hybrid of Tony Robbins, Mel Robbins, and a no-excuses Navy SEAL. Give me a daily mental conditioning ri
@@ -588,7 +588,7 @@ matches:
       - prompts
 
   - trigger: :prod-build-your-signature-slogan
-    form: |2
+    replace: |
 
       1. BUILD YOUR SIGNATURE SLOGAN
 
@@ -632,11 +632,11 @@ matches:
 
       <role>Act as a brand slogan engineer applying Seth Godin's permission mar-
       keting framework - every idea worth spreading has a phrase so specific that
-      people repeat it without being asked and share it without being paid .< /role>
+      people repeat it without being asked and share it without being paid.</role>
 
       <task>Create a signature slogan for my brand that becomes the handle
       people use to remember, repeat, and recommend me - without me asking
-      them to .< /task>
+      them to.</task>
 
       <steps>
       1. Ask for my core idea, target audience, and what I want to be known for
@@ -672,11 +672,11 @@ matches:
       <role>Act as a counterintuitive idea specialist applying Seth Godin's
       Purple
       Cow principle - the only ideas that spread are the ones that surprise
-      people into sharing them before they even think about it .< /role>
+      people into sharing them before they even think about it.</role>
 
       <task>Identify the single most counterintuitive truth about my field and
       turn it into the Purple Cow that makes my brand impossible to scroll
-      past .< /task>
+      past.</task>
 
       <steps>
       1. Ask for my field, core belief, and target audience before starting
@@ -735,11 +735,11 @@ matches:
 
       <role>Act as a brand story architect applying Seth Godin's "stories are how
       we make meaning" framework - every brand that gets famous has a story
-      that makes people feel something before they decide anything .< /role>
+      that makes people feel something before they decide anything.</role>
 
       <task>Build my signature brand story - the narrative that makes my small-
       est viable audience feel immediately understood and makes everyone else
-      want to become part of it .< /task>
+      want to become part of it.</task>
 
       <steps>
       1. Ask for my background, core belief, and defining moment before starting
@@ -770,7 +770,7 @@ matches:
       - prompts
 
   - trigger: :flow-state
-    form: |
+    replace: |
       # How to Get Into Flow State
 
       When your body and mind seamlessly connect, leading to intense focus and effortless engagement, often described as being "in the zone," and it's accessible to everyone.
@@ -817,7 +817,7 @@ matches:
       - prompts
 
   - trigger: :8-hours-work-in-4
-    form: |
+    replace: |
       # Framework: How to Get 8 Hours of Work Finished in 4 Hours
       **Creator:** Colby Kultgen
 
@@ -848,7 +848,7 @@ matches:
       | :--- | :--- | :--- | :--- | :--- |
       | **Planner** | Plan your day hour by hour | Deep work for 2 hours | Take a stretching break | Work on lighter tasks |
       | **Prioritizer** | Write a to-do list | Organize your calendar | Start with the hardest tasks first | Deep work for 2 hours |
-      | **Arranger** | Plan your day hour by hour | Deep work for 2 hours | Take a stretching break | Work on lighter tasks |
+      | **Arranger** | Arrange tasks by energy level and priority | Deep work during peak energy block | Take a deliberate reset break | Batch shallow/admin tasks in low-energy hours |
       | **Visualizer** | Decide on a priority for the day | Write in your journal | Use the Pomodoro technique | End the day with light tasks |
     label: '[Prompts] 8 Hours in 4 Hours Framework (Focus Levers & Ruthless Elimination)'
     # # Framework: How to Get 8 Hours of Work Finished in 4 Hours
@@ -856,7 +856,7 @@ matches:
       - prompts
 
   - trigger: ;weekly-routine
-    form: |
+    replace: |
       Take what we did and turn it into a step-by-step process that I repeat every week in my routine.
     label: '[Prompts] Weekly Routine Converter (Turn Workflows into Repeatable SOPs)'
     # Take what we did and turn it into a step-by-step process that I repeat every week in my routine.
@@ -1010,7 +1010,7 @@ matches:
   - trigger: :p_loops
     replace: |
       My brain is full of open loops. I am going to dump everything worrying me below. Categorize everything into: Now, Later, and Trash. Then write a 1-sentence actionable next step only for the Now items.
-    label: '[Prompts] Open Loops Mental Dump (Brain Dump Triage into 4 Action Buckets)'
+    label: '[Prompts] Open Loops Mental Dump (Brain Dump Triage into 3 Action Buckets)'
     # Triages messy mental clutter into Now, Later, and Trash with 1-sentence next actions.
     search_terms:
       - prompts
@@ -1083,7 +1083,7 @@ matches:
         default: '3'
       tasks:
         multiline: true
-    label: '[Prompts] Daily To-Do Prioritizer (Eisenhower Matrix & Core 3 Focus)'
+    label: '[Prompts] Daily To-Do Prioritizer (Ranked Priority & Core Focus)'
     # Act as a productivity coach. Here''s my to-do list for :
     search_terms:
       - prompts
@@ -1124,7 +1124,7 @@ matches:
         multiline: true
       duration:
         default: 30-minute
-    label: '[Prompts] One-Touch Task Blitz (Clear Micro-Tasks in 20 Minutes)'
+    label: '[Prompts] One-Touch Task Blitz (Clear Micro-Tasks in 30 Minutes)'
     # Here are  small tasks I''ve been putting off:
     search_terms:
       - prompts

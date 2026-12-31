@@ -76,7 +76,7 @@ matches:
       4. Hint at your solution without full explanation to create curiosity.
       5. End with a soft CTA asking permission to share more (no meeting request).
 
-      Constraint: Keep total length 100-125 words and write like you're texting a friend.
+      Constraint: Aim for ~75-125 words (concise and scannable). and write like you're texting a friend.
 
       Self-Evaluation: Rate your email on personalization (custom or templated feel?), curiosity gap (will they want more?), conversational tone (sounds human?), and spam risk. Rewrite anything below 8/10.
     form_fields:
@@ -184,7 +184,7 @@ matches:
       Target Emotion: [[target_emotion]]
 
       Content Creation Process:
-      1. First, analyze platform-specific algorithm preferences for 2025/2026.
+      1. First, analyze current platform-specific algorithm preferences.
       2. Map 30 content pieces across the optimal content mix.
       3. For each piece create:
          - One-line content description
@@ -513,7 +513,7 @@ matches:
       6. Include risk reversal by extending the guarantee or adding a new one.
       7. End with clear decision buttons: Yes [Benefit] / No [Pass].
 
-      Constraint: Keep under 150 words total.
+      Constraint: Aim for under 150 words (concise and punchy).
 
       Upsell Evaluation: Assess complement fit (natural addition or forced?), urgency authenticity (believable deadline?), value perception (worth more than asking price?), and pressure level (persuasive without pushy? Target: 7-8). Rewrite anything below 8/10.
     form_fields:
@@ -720,7 +720,7 @@ matches:
       - Soft Pitch: Weave in your product/service naturally as the solution to a problem you've discussed. Make it feel like a genuine recommendation, not a hard sell.
       - P.S. Section: Add a P.S. that gets clicked - this is your highest-engagement zone. Include a bonus link, insider tip, or exclusive offer.
 
-      Constraint: 400 words maximum. Write like a smart friend sharing secrets over coffee.
+      Constraint: Aim for ~300-500 words (or match preferred newsletter length). Write like a smart friend sharing secrets over coffee.
 
       Newsletter Quality Assessment: Rate on subject line strength (will they open?), value density (worth their time?), pitch naturalness (doesn't feel salesy?), and scannability (can busy readers extract value quickly?). Revise anything below 8/10.
     form_fields:
@@ -872,7 +872,7 @@ matches:
 
       Launch Success Metrics:
       - Pre-launch list growth: 500+ signups
-      - Launch day revenue: $50K+ (or 2x your goal)
+      - Launch day revenue: 2x your target revenue goal
       - First week sustained engagement: 60%+
       - Media mentions/shares: 50+
       - Customer acquisition cost: 50% below normal
@@ -888,7 +888,7 @@ matches:
       Competition: [[competition]]
       Unique Selling Proposition: [[unique_selling_prop]]
 
-      Pre-Launch to Launch Sequence:
+      Pre-Launch to Launch Sequence (scale phases proportionally to [[launch_timeline]]; default 14-day pre-launch + 7-day open cart):
       - 14 Days Out (Build Curiosity): Tease the problem your product solves without revealing solution. Share cryptic behind-the-scenes content. Start countdown. Launch waitlist/early access signup. Create scarcity angle (limited spots, pricing, or bonuses). Detail specific tactics, channels, and messaging.
       - 7 Days Out (Behind-the-Scenes Reveal): Pull back curtain on creation process. Share founder story or mission. Introduce team. Build emotional connection. Give waitlist first look/exclusive preview. Start generating social proof (beta tester testimonials). Detail specific tactics, channels, and messaging.
       - 3 Days Out (Social Proof Blast): Release case studies, testimonials, and early results. Create FOMO with "almost sold out" or "prices going up" messages. Activate affiliates and partners. Do podcast tour or press push. Build anticipation to fever pitch. Detail specific tactics, channels, and messaging.

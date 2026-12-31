@@ -66,7 +66,7 @@ matches:
       - prompts
 
   - trigger: :ai-audit
-    form: |
+    replace: |
       Act like a senior engineer who just joined a massive unfamiliar codebase. First reverse-engineer the architecture and understand the complete data flow.
 
       Then identify:
@@ -84,14 +84,13 @@ matches:
 
       Do not change functionality.
       Only upgrade the code quality, scalability, and maintainability.
-    form_fields: {}
     label: '[Prompts] Codebase Audit Engineer (Map Unfamiliar Architecture & Technical Debt)'
     # Act like a senior engineer who just joined a massive unfamiliar codebase. First reverse-engineer the architecture and un
     search_terms:
       - prompts
 
   - trigger: :ai-debug
-    form: |
+    replace: |
       Act like a senior debugging engineer investigating a live production issue. Analyze the codebase step by step like you're handling a critical outage at a fast-growing startup. Your job:
 
       • Understand what the code actually does
@@ -107,14 +106,13 @@ matches:
       • Edge case analysis
       • Fixed production-ready code Do not guess.
       Think deeply before making changes.
-    form_fields: {}
     label: '[Prompts] Production Debugging Specialist (Root Cause Investigation & Bug Isolation)'
     # Act like a senior debugging engineer investigating a live production issue. Analyze the codebase step by step like you'r
     search_terms:
       - prompts
 
   - trigger: :ai-perf
-    form: |
+    replace: |
       Act like a senior performance engineer optimizing a production application used by millions of users.
 
       Your goals:
@@ -138,14 +136,13 @@ matches:
       • Scalability recommendations
 
       Optimize the code like you're preparing it for massive traffic.
-    form_fields: {}
     label: '[Prompts] Performance Optimization Engineer (Latency Profiling & Memory Footprint Tuning)'
     # Act like a senior performance engineer optimizing a production application used by millions of users.
     search_terms:
       - prompts
 
   - trigger: :ai-rebuild
-    form: |
+    replace: |
       Act like a senior software architect rebuilding a messy production codebase using clean architecture principles.
 
       Your mission:
@@ -164,14 +161,13 @@ matches:
       • Explanation of architectural improvements
 
       Refactor it like a real senior engineer preparing the codebase to scale.
-    form_fields: {}
     label: '[Prompts] Codebase Architecture Rebuilder (Decouple Monoliths & Enforce Boundaries)'
     # Act like a senior software architect rebuilding a messy production codebase using clean architecture principles.
     search_terms:
       - prompts
 
   - trigger: :ai-backend
-    form: |
+    replace: |
       Act like a senior systems architect designing infrastructure for a high-growth startup. First design a scalable production-grade system architecture. Then build the minimal implementation that could realistically scale in the future.
 
       Include:
@@ -184,7 +180,6 @@ matches:
       • Production-ready implementation code
 
       Optimize for scalability, maintainability, and real-world production usage.
-    form_fields: {}
     label: '[Prompts] Systems Backend Architect (Distributed Systems Resiliency & Data Models)'
     # Act like a senior systems architect designing infrastructure for a high-growth startup. First design a scalable producti
     search_terms:

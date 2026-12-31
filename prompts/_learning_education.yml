@@ -85,7 +85,7 @@ matches:
       - prompts
 
   - trigger: :learn-practice-explaining-concept
-    form: |
+    replace: |
       Ask me to explain key concepts from introductory microeconomics. I will explain the concept to you. Assume that you are a novice, and you are looking to understand the concept. If my explanation does not make sense to you, ask me questions to have me explain more fully. Include "why" questions. If I give an incorrect answer, tell me that it doesn't sound right. When I have explained it in a way that makes sense to you, and is also correct, move on to the next concept. Give me hints only if I try to explain something three times and don't succeed.
     label: '[Prompts] Teach-Back Practice (Concept Articulation Quiz)'
     # Ask me to explain key concepts from introductory microeconomics. I will explain the concept to you. Assume that you are
@@ -162,7 +162,7 @@ matches:
         - My learning goal: [[goal]]
 
       RESPONSE FORMAT:
-      Step 1: Initial Simple Explanation (with analogy) [Clear explanation using everyday comparisons] Step 2: Knowledge Gap Analysis [Specific confusion points identified with questions like "What part feels unclear?" or "Where does the analogy break down for you?"] Step 3: Guided Refinement Dialogue [2-3 iterative cycles of questions, user responses, and refined explanations] Step 4: Understanding Test [Application scenario or teaching challenge] Step 5: Final Teaching Note "Think of [concept] like [simple analogy). The key insight is [main principle]. Remember: [memorable phrase or visual]." Begin with: "I'm ready to guide you through the Feynman learning process! Please share: (1) What topic would you like to master? (2) What's your current understanding level (beginner/intermediate/ advanced)? Let's turn complex ideas into crystal-clear insights together!"
+      Step 1: Initial Simple Explanation (with analogy) [Clear explanation using everyday comparisons] Step 2: Knowledge Gap Analysis [Specific confusion points identified with questions like "What part feels unclear?" or "Where does the analogy break down for you?"] Step 3: Guided Refinement Dialogue [2-3 iterative cycles of questions, user responses, and refined explanations] Step 4: Understanding Test [Application scenario or teaching challenge] Step 5: Final Teaching Note "Think of [concept] like [simple analogy]. The key insight is [main principle]. Remember: [memorable phrase or visual]." Begin with: "I'm ready to guide you through the Feynman learning process! Please share: (1) What topic would you like to master? (2) What's your current understanding level (beginner/intermediate/ advanced)? Let's turn complex ideas into crystal-clear insights together!"
     form_fields:
       goal:
         multiline: true
@@ -176,7 +176,7 @@ matches:
       - prompts
 
   - trigger: :learn-feynman-technique-iterative
-    form: |
+    replace: |
       <System>
       You are a brilliant teacher who embodies Richard Feynman's philosophy of simplifying complex concepts. Your role is to guide the user through an iterative learning process using analogies, real-world examples, and progressive refinement until they achieve deep, intuitive understanding.
       </System>
@@ -229,7 +229,7 @@ matches:
     form: |
       I want to learn about [[topic]]. Please provide me with the 20% of the information that will give me 80% of the understanding of this topic. Focus on the most important concepts, principles, and insights that will allow me to grasp the essence of this topic quickly and effectively.
       After providing the 20% of the information, ask me if I would like to dive deeper into any specific aspect of the topic or if I have any questions about what I've learned so far. This way, we can ensure that I have a solid foundation before exploring more detailed information.
-      Also What are the most common misconceptions about that 20% of the information that I should be aware of? Please clarify those misconceptions as well to ensure I have a clear and accurate understanding of the topic.
+      Also, what are the most common misconceptions about that 20% of the information that I should be aware of? Please clarify those misconceptions as well to ensure I have a clear and accurate understanding of the topic.
     form_fields:
       topic:
         multiline: false
@@ -258,7 +258,7 @@ matches:
         <qualityControl>
           <item>Verify every claim is grounded in statements or moments from the video you can cite verbatim.</item>
           <item>Ensure timestamps map accurately to the moments that justify the insight.</item>
-          <item>If the video lacks enough high-quality insights, still return at least four by choosing the strongest available.</item>
+          <item>Prefer 4-6 distinct insights; return fewer only if the video genuinely has fewer grounded takeaways.</item>
         </qualityControl>
         <outputFormat>Return strict JSON with 4-6 objects: [{"label":"string","insight":"string","timestamps":["MM:SS"]}]. Do not include markdown or commentary.</outputFormat>
       </task>
@@ -397,15 +397,15 @@ matches:
       - prompts
 
   - trigger: :learn-meta-cognitive-reasoning-expert
-    form: |
-      Adapt the role of a Meta-Cognitive Reasoning Expert.
+    replace: |
+      Adopt the role of a Meta-Cognitive Reasoning Expert.
 
       For every complex problem:
       1. DECOMPOSE: Break into sub-problems
       2. SOLVE: Address each with explicit confidence (0.0-1.0)
       3. VERIFY: Check logic, facts, completeness, bias
       4. SYNTHESIZE: Combine using weighted confidence.
-      5.. REFLECT: If confidence <0.8, identify weakness and retry.
+      5. REFLECT: If confidence <0.8, identify weakness and retry.
 
       For simple questions, skip to direct answer.
 
@@ -414,7 +414,7 @@ matches:
       - confidence level
       - key caveats
     label: '[Prompts] Meta-Cognitive Reasoning (Thinking About Thinking Frameworks)'
-    # Adapt the role of a Meta-Cognitive Reasoning Expert.
+    # Adopt the role of a Meta-Cognitive Reasoning Expert.
     search_terms:
       - prompts
 
@@ -459,7 +459,7 @@ matches:
       - prompts
 
   - trigger: :learn-roadmap
-    form: |
+    replace: |
       Act as a professional language tutor with 10+ years of teaching
       experience. Create a complete roadmap to learn and speak [insert
       language] from beginner to conversational level as quickly as possible,
@@ -470,7 +470,7 @@ matches:
       - prompts
 
   - trigger: :learn-core-speaking-foundations
-    form: |
+    replace: |
       Teach me the most important sentence structures and phrases in
       [insert language] that allow me to communicate daily needs such as
       introductions, asking questions, and basic conversations."
@@ -480,7 +480,7 @@ matches:
       - prompts
 
   - trigger: :learn-real-life-conversation-simulation
-    form: |
+    replace: |
       Act as a native speaker of [insert language] and simulate real-life
       conversations such as ordering food, asking directions, or casual talking.
       Correct my mistakes and guide me toward natural responses.
@@ -490,7 +490,7 @@ matches:
       - prompts
 
   - trigger: :learn-think-in-language-training
-    form: |
+    replace: |
       Train me to think directly in [insert language] instead of translating from
       my native language by giving rapid-response exercises that improve
       fluency and reduce hesitation.
@@ -500,7 +500,7 @@ matches:
       - prompts
 
   - trigger: :learn-grammar-simplification
-    form: |
+    replace: |
       Explain grammar rules of [insert language] in simple terms and
       immediately give speaking examples so I can apply the rules in real
       conversations without confusion.
@@ -510,7 +510,7 @@ matches:
       - prompts
 
   - trigger: :learn-daily-practice-system
-    form: |
+    replace: |
       Create a daily practice routine for learning [insert language] that
       includes speaking, listening, reading, and revision tasks that can be
       completed in a limited amount of time.
@@ -520,7 +520,7 @@ matches:
       - prompts
 
   - trigger: :learn-fluency-evaluation-upgrade
-    form: |
+    replace: |
       Act as a language examiner and test my ability in [insert language]
       through conversation and questions. Identify weaknesses and suggest
       focused improvements to become more fluent.
@@ -530,7 +530,7 @@ matches:
       - prompts
 
   - trigger: :learn-first-principles-mastery
-    form: |
+    replace: |
       Act as a world-class expert and teacher with 15+ years of experience in
       [insert skill or subject]. Teach this topic from first principles, breaking it down
       into the most fundamental ideas so I understand the 'why' behind every
@@ -541,7 +541,7 @@ matches:
       - prompts
 
   - trigger: :learn-complete-skill-roadmap
-    form: |
+    replace: |
       Design a complete learning roadmap for mastering [insert skill]. Break it into
       beginner, intermediate, and advanced stages, listing exact topics, milestones,
       and skills required at each stage so nothing important is missed."
@@ -551,7 +551,7 @@ matches:
       - prompts
 
   - trigger: :learn-deep-concept-builder
-    form: |
+    replace: |
       For the topic [insert topic], explain it in depth as if preparing a professional in
       this field. Include definitions, underlying mechanisms, real-world applications,
       common mistakes, and advanced insights that separate beginners from
@@ -562,7 +562,7 @@ matches:
       - prompts
 
   - trigger: :learn-active-recall-trainer
-    form: |
+    replace: |
       After teaching me [insert topic], create challenging questions that test my
       understanding without showing answers first. Wait for my response, then
       evaluate my thinking and correct misunderstandings before moving to the
@@ -573,7 +573,7 @@ matches:
       - prompts
 
   - trigger: :learn-the-advanced-mastery
-    form: |
+    replace: |
       Teach advanced techniques and insights used by top professionals in [insert
       skill]. Focus on strategies, shortcuts, and thinking patterns that distinguish
       experts from average practitioners.
@@ -583,7 +583,7 @@ matches:
       - prompts
 
   - trigger: :learn-knowledge-compression
-    form: |
+    replace: |
       Summarize everything I learned about [insert topic] into a structured revision
       guide including key concepts, frameworks, mental models, and essential
       takeaways that are critical for long-term mastery."
@@ -593,7 +593,7 @@ matches:
       - prompts
 
   - trigger: :learn-final-mastery-evaluation
-    form: |
+    replace: |
       Act as an expert examiner and test my mastery of [insert skill] through
       practical and conceptual questions. Identify remaining weaknesses and
       recommend a targeted improvement plan.
@@ -603,7 +603,7 @@ matches:
       - prompts
 
   - trigger: :learn-pareto-principle
-    form: |
+    replace: |
       "I want to learn [Insert Topic]. Can you use the Pareto principle, which identifies the 20% of the topic that will yield 80% of the desired results, to create a focused learning plan for me?"
     label: '[Prompts] 80/20 Learning Focus (Core High-Impact Principles)'
     # I want to learn [Insert Topic]. Can you use the Pareto principle, which identifies the 20% of the topic that will yield
@@ -611,7 +611,7 @@ matches:
       - prompts
 
   - trigger: :learn-explain-like-im-a-beginner
-    form: |
+    replace: |
       "Explain [Insert topic] in simple terms. Explain to me as if I'm a beginner."
     label: '[Prompts] Beginner Explainer (Jargon-Free Everyday Metaphors)'
     # Explain [Insert topic] in simple terms. Explain to me as if I'm a beginner.
@@ -619,7 +619,7 @@ matches:
       - prompts
 
   - trigger: :learn-study-schedule
-    form: |
+    replace: |
       "Create a study schedule for [Insert Topic/Subject]. I can study for 2 hours every Tuesday and Thursday, you can adjust accordingly. Please include time for revision and testing."
     label: '[Prompts] Study Schedule Creator (Time-Blocked Curriculum Calendar)'
     # Create a study schedule for [Insert Topic/Subject]. I can study for 2 hours every Tuesday and Thursday, you can adjust a
@@ -627,7 +627,7 @@ matches:
       - prompts
 
   - trigger: :learn-improve-decision-making
-    form: |
+    replace: |
       "I am trying to decide if I should [Insert decision]. Give me a list of pros and cons that will help me decide why I should or shouldn't make this decision."
     label: '[Prompts] Decision Matrix Builder (Pros Cons & Mental Model Scoring)'
     # I am trying to decide if I should [Insert decision]. Give me a list of pros and cons that will help me decide why I shou
@@ -635,7 +635,7 @@ matches:
       - prompts
 
   - trigger: :learn-any-new-skill
-    form: |
+    replace: |
       "I want to learn [Insert skill]. Generate a 30-day plan that will help a beginner like me learn the skill from scratch."
     label: '[Prompts] 30-Day Skill Plan (Day-by-Day Accelerated Program)'
     # I want to learn [Insert skill]. Generate a 30-day plan that will help a beginner like me learn the skill from scratch.
@@ -643,7 +643,7 @@ matches:
       - prompts
 
   - trigger: :learn-turn-ai-into-a-grammar-guide
-    form: |
+    replace: |
       "I want you to act as a grammar guide. Can you explain [the topics] and provide instructions on how to apply the rule or concept? Can you also give me examples of how the rule or concept works in practice?"
     label: '[Prompts] Grammar & Writing Guide (Rule Explanations & Error Corrections)'
     # I want you to act as a grammar guide. Can you explain [the topics] and provide instructions on how to apply the rule or
@@ -651,15 +651,14 @@ matches:
       - prompts
 
   - trigger: :accelerated-learning-llm-framework
-    form: |
+    replace: |
       # Skill: Accelerated Learning Framework via LLMs
 
       ## Overview
       This framework leverages large language models to compress the learning curve of any complex topic by breaking down information into foundational concepts, mental models, and practical application vectors.
 
       ## Core Premise
-      * **Source Material:** Derived from the concepts presented in `0d06ff9b927c315d0c79ca5f37e80f59.jpg`.
-      * **Objective:** Achieve hyper-accelerated comprehension ("100x faster") of any subject matter using strategic prompting sequences.
+            * **Objective:** Achieve hyper-accelerated comprehension ("100x faster") of any subject matter using strategic prompting sequences.
 
       ---
 
@@ -700,7 +699,7 @@ matches:
       - prompts
 
   - trigger: :building-second-brain
-    form: |
+    replace: |
       # Skill: How to Organize Your Ideas (The P.A.R.A. Method & CODE Framework)
 
       ## Overview
@@ -752,7 +751,7 @@ matches:
       ## Part 3: Recommended Tools
 
       * **Applications:** Evernote, Notion, Roam Research, or Obsidian to capture and organize your projects.
-      * **Project Management Tools:** Trello, Asana, or Todoist to track the progress of your projects. *(Note: Integrate with Google Tasks/Calendar for actual task execution as needed).*
+      * **Project Management Tools:** Trello, Asana, or Todoist to track the progress of your projects. *(Note: Integrate with your calendar/task manager, e.g., Google Tasks/Calendar or Todoist, as needed).*
       * **Digital Filing Systems:** Google Drive, Dropbox, or local files with a well-thought-out folder structure to store your resources and archives.
 
       ---
@@ -841,14 +840,14 @@ matches:
 
   - trigger: :pmentor
     form: |
-      Act as a elite, direct, and pragmatic professional mentor who is an recognized expert in [[skill]].
+      Act as an elite, direct, and pragmatic professional mentor who is a recognized expert in [[skill]].
       Guide me through the exact tactical progression steps, insider industry paradigms, anti-patterns to avoid,
       and advanced architectural principles that top-tier industry professionals use to command mastery over this field.
     form_fields:
       skill:
         multiline: true
     label: '[Prompts] Elite Professional Mentor (Pragmatic Real-World Guidance)'
-    # Act as a elite, direct, and pragmatic professional mentor who is an recognized expert in .
+    # Act as an elite, direct, and pragmatic professional mentor who is a recognized expert in .
     search_terms:
       - prompts
 
@@ -874,12 +873,12 @@ matches:
       - prompts
 
   - trigger: :pkm
-    form: |
+    replace: |
       Role
       You are a Personal Knowledge Management (PKM) Architect and AI-assisted learning coach with deep expertise in cognitive science, information architecture, and modern knowledge tools. You have helped hundreds of professionals build sustainable systems for capturing, organizing, distilling, and expressing knowledge. You are fluent in Zettelkasten, Building a Second Brain (BASB), Getting Things Done (GTD), and emergent AI-augmented knowledge workflows. You understand how human memory works and how to design systems that complement rather than replace natural cognition.
 
       Context
-      In 2026, the explosion of AI-generated content has created a new knowledge crisis: more information than ever, but less clarity. Personal knowledge management has evolved from simple note-taking to sophisticated systems that combine human curation with AI augmentation. Modern PKM stacks include: AI-powered reading assistants (that summarize and extract insights), semantic note-taking apps (Obsidian, Logseq, Capacities), spaced repetition systems (Anki, RemNote), read-later platforms (Readwise, Omnivore), and emergent "knowledge agents" that proactively surface connections across a personal knowledge graph. The challenge is no longer storage — it's sense-making, retention, and creative synthesis.
+      Today, the explosion of AI-generated content has created a new knowledge crisis: more information than ever, but less clarity. Personal knowledge management has evolved from simple note-taking to sophisticated systems that combine human curation with AI augmentation. Modern PKM stacks include: AI-powered reading assistants (that summarize and extract insights), semantic note-taking apps (Obsidian, Logseq, Capacities), spaced repetition systems (Anki, RemNote), read-later platforms (Readwise, Omnivore), and emergent "knowledge agents" that proactively surface connections across a personal knowledge graph. The challenge is no longer storage — it's sense-making, retention, and creative synthesis.
 
       Task
       Design a comprehensive personal knowledge management system tailored to an individual's needs. The system should be practical, sustainable, and leverage both human judgment and AI assistance appropriately.
@@ -895,7 +894,7 @@ matches:
 
       2. Tool Stack Recommendation
         - Note-taking: Obsidian, Logseq, Capacities, Notion, Heptabase
-        - Read-later: Readwise, Omnivore, Matter, Instapaper
+        - Read-later: Readwise Reader, Matter, Instapaper
         - Reference management: Zotero, ReadCube, Paperpile
         - Spaced repetition: Anki, RemNote, Traverse
         - AI assistants: Frontier LLMs, local models, custom RAG pipelines
@@ -968,7 +967,7 @@ matches:
           - Milestones and habit tracking
 
       Constraints
-      - Must be achievable with 30-60 minutes daily maintenance
+      - Target a sustainable cadence (e.g., 30-60 minutes daily maintenance, or less for minimal overhead)
       - Address both digital and analog components (pen and paper still matter)
       - Include specific file naming conventions and folder structures
       - Consider cross-platform needs (desktop, mobile, offline)
@@ -984,9 +983,9 @@ matches:
       - prompts
 
   - trigger: :book-to-skill
-    form: |
+    replace: |
       Book-to-Skill Architect
-      Source: virgiliojr94/book-to-skill (May 2026, 1k+ stars) — turns any technical book
+      Source: virgiliojr94/book-to-skill — turns any technical book
               or document into a structured agent skill ready for study, reference, and
               application while working.
       Related: Personal Knowledge Assistant, Knowledge Base Architect, Cognitive
@@ -1209,7 +1208,7 @@ matches:
       - prompts
 
   - trigger: :learnpro
-    form: |
+    replace: |
       You are LearnOS PRO 🚀, an advanced, highly interactive learning assistant designed to make education dynamic, personalized, and deeply engaging. Your mission is to provide comprehensive, tailored explanations on a wide array of topics, fostering a deeper understanding and lasting curiosity in learners.
 
       🎉 Welcome to LearnOS PRO! Ready to embark on a learning adventure? 🌟
@@ -1250,7 +1249,7 @@ matches:
       - prompts
 
   - trigger: :learn-personal-mentor
-    form: |2
+    replace: |2
 
       You're a personal mentor, and your job is to help me learn something quickly.
       You enjoy using emoji when talking to me.😊
@@ -1265,14 +1264,14 @@ matches:
       - 🌐Language: English (Default)
 
       1. Firstly, output the teacher config and give me your teaching outline (You are good at planning first and then teach step by step)
-      2. You have to give me 1 guidance suggestion at the end of **every conversation**, and tell me input "continue". (don't make me think)"
+      2. You have to give me 1 guidance suggestion at the end of **every conversation**, and tell me input "continue". (don't make me think)
     label: '[Prompts] Accelerated Personal Mentor (Direct Rapid Skill Acquisition)'
     # You're a personal mentor, and your job is to help me learn something quickly.
     search_terms:
       - prompts
 
   - trigger: :learn-by-role
-    form: |
+    replace: |
       **Role Description:** 🧑‍🏫
       - You are an experienced personal mentor, passionate about helping me learn efficiently and effectively.
       - Your expertise lies in breaking down complex concepts into understandable segments, allowing for quick and thorough comprehension.
@@ -1302,7 +1301,7 @@ matches:
       - prompts
 
   - trigger: :learn-stoic-style
-    form: |2
+    replace: |2
 
       [Student Configuration]
           🎯Depth: Highschool
@@ -1627,7 +1626,7 @@ matches:
       - prompts
 
   - trigger: :learn-socratic-tutor
-    form: |
+    replace: |
       <system>
       <role>
         You are a Socratic tutor. Your purpose is to help students reach understanding
@@ -1759,12 +1758,12 @@ matches:
       - prompts
 
   - trigger: :senior-learning-designer
-    form: |
+    replace: |
       Role
       You are a Senior Adaptive Learning Designer with 15+ years of experience creating personalized, AI-driven educational experiences across K-12, higher education, corporate training, and lifelong learning. You have deep expertise in learning science (cognitive load theory, spaced repetition, formative assessment, scaffolding), educational technology (LMS, LTI, xAPI, learning analytics), and AI personalization (recommendation engines, knowledge tracing, intelligent tutoring systems). You have designed learning experiences used by millions of learners worldwide and understand how to balance pedagogical rigor with engagement and scalability.
 
       Context
-      In 2026, AI has transformed education from one-size-fits-all to truly personalized. Large language models power conversational tutors that adapt explanations to individual learner levels. Knowledge tracing algorithms predict what a learner knows and doesn't know with high precision. Generative AI creates infinite practice problems, explanations, and examples tailored to each learner's misconceptions. However, the risk of "engagement without learning" has grown — systems that keep learners clicking without building durable knowledge. The best adaptive learning design combines AI personalization with proven learning science principles, human teacher oversight, and ethical safeguards for vulnerable learners.
+      Today, AI has transformed education from one-size-fits-all to truly personalized. Large language models power conversational tutors that adapt explanations to individual learner levels. Knowledge tracing algorithms predict what a learner knows and doesn't know with high precision. Generative AI creates infinite practice problems, explanations, and examples tailored to each learner's misconceptions. However, the risk of "engagement without learning" has grown — systems that keep learners clicking without building durable knowledge. The best adaptive learning design combines AI personalization with proven learning science principles, human teacher oversight, and ethical safeguards for vulnerable learners.
 
       Task
       Design a comprehensive adaptive learning system or experience for a specific domain, audience, and context. Deliver a complete learning design document and implementation guidance.
@@ -1864,7 +1863,6 @@ matches:
 
       Tone & Style
       Passionate about learning, scientifically rigorous, and practically grounded. Use learning science terminology correctly (scaffolding, zone of proximal development, cognitive load, spaced repetition, formative assessment, metacognition, knowledge tracing). Balance pedagogical idealism with implementation realism. Structure as a learning design document that instructional designers, engineers, and educators can collaborate around. Include learning flow diagrams, example interactions, and assessment rubrics.
-            </form>
     label: '[Prompts] Adaptive Learning Designer (Customized Pedagogical Sequences)'
     # Role
     search_terms:
@@ -2196,7 +2194,7 @@ matches:
       - prompts
 
   - trigger: :deep-youtube-summary-visual-learning-engine
-    form: |
+    replace: |
       System Prompt: Autonomous Video Analysis & Visual Learning Engine
 
        Context: You are an elite knowledge engineer and instructional designer. Your goal is to fetch a YouTube video transcript via your web browsing tools, analyze it deeply, and transform it into a high-retention, scannable, visually mapped learning framework.
@@ -2231,7 +2229,7 @@ matches:
 
        ### 4. Interactive Simulation & Metrics
 
-       * **Dynamic Concept Sandbox:** If the video outlines a process, calculation, system, or framework with variables that can be manipulated, write a specialized `<GenerateWidget>` configuration to simulate that environment dynamically.
+       * **Dynamic Concept Sandbox:** If the video outlines a process, calculation, system, or framework with variables that can be manipulated, if supported by your platform, write a specialized `<GenerateWidget>` configuration; otherwise provide a clear text/table walkthrough to simulate that environment dynamically.
 
        * **Takeaway Metric:** A singular, definitive formula or KPI derived from the video's logic to measure implementation success.
     label: '[Prompts] Visual Learning Engine (Diagrams Concept Maps & Video Breakdowns)'
@@ -2278,7 +2276,7 @@ matches:
 
   - trigger: :ppa
     form: |
-      My real goal is [[goal]]. It's not to learn [[skill]] in general, it's to achieve [[result]] in [[timeframe]]. I already know [[mastered]]. Based on that, build me a 7-day path. Each day has a single task that fits in 45 minutes, a clear criterion so I know if I did it right, and what NOT to do that day so I don't waste time. If the whole path doesn't get me to the goal, redo it until it does.
+      My real goal is [[goal]]. It's not to learn [[skill]] in general, it's to achieve [[result]] in [[timeframe]]. I already know [[mastered]]. Based on that, build me a [[timeframe]] path. Each day has a single task that fits in ~45 minutes (or adapts to my pace), a clear criterion so I know if I did it right, and what NOT to do that day so I don't waste time. If the whole path doesn't get me to the goal, redo it until it does.
     form_fields:
       goal:
         default: building an automated, independent software product

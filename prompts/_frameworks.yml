@@ -554,11 +554,8 @@ matches:
           - Cybersecurity Analyst
           - Customer Service Representative
           - tour guide
-          - customer service representative
           - technical support specialist
           - personal fitness trainer
-          - marketing consultant
-          - financial advisor
           - teacher
           - travel agent
           - therapist
@@ -567,16 +564,12 @@ matches:
           - career counselor
           - life coach
           - fashion stylist
-          - cybersecurity analyst
           - nutritionist
           - social media manager
-          - copywriter
           - wedding planner
-          - software developer
           - journalist
           - real estate agent
           - photographer
-          - data analyst
           - legal consultant
           - graphic designer
           - music producer
@@ -590,7 +583,6 @@ matches:
           - sports coach
           - wedding photographer
           - parenting coach
-          - UX/UI designer
           - software tester
           - content strategist
           - customer success manager
@@ -613,7 +605,6 @@ matches:
           - business proposal
           - market research brief
           - cybersecurity risk assessment
-          - social media marketing campaign
           - workout routine
           - budget plan
           - meal plan
@@ -623,19 +614,14 @@ matches:
           - travel itinerary
           - therapy session outline
           - menu for a restaurant
-          - business proposal
           - career development plan
           - fashion lookbook
-          - cybersecurity risk assessment
-          - content marketing strategy
           - wedding invitation design
-          - software testing plan
           - financial investment portfolio
           - marketing brochure
           - customer satisfaction survey
           - training program for employees
           - product packaging design
-          - data analysis report
           - legal contract
           - graphic design for a poster
           - music playlist
@@ -672,12 +658,9 @@ matches:
           - comparison chart
           - checklist
           - mock client meeting transcript
-          - step-by-step guide
           - infographic outline
           - video tutorial script
           - presentation slide deck
-          - case study
-          - comparison chart
           - sample dialogue
           - before-and-after example
           - mind map text structure
@@ -691,13 +674,11 @@ matches:
           - quiz or interactive quiz
           - data visualization dashboard
           - sales pitch script
-          - sample code snippet
           - storytelling narrative
           - case law analysis
           - pricing comparison table
           - strategic plan outline
           - storyboard for a video or animation
-          - mock client meeting transcript
           - mock therapy session transcript
           - sample workout routine
           - mock negotiation transcript
@@ -786,7 +767,7 @@ matches:
       - prompts
 
   - trigger: ;solve-step-by-step
-    form: |
+    replace: |
       Solve this and show your step-by-step reasoning, so that I learn how to do it myself.
     label: '[Prompts] Step-by-Step Solver (Explicit Problem Reasoning & Teaching)'
     # Solve this and show your step-by-step reasoning, so that I learn how to do it myself.
@@ -818,7 +799,7 @@ matches:
       - prompts
 
   - trigger: :skill-productivity-execution-framework
-    form: |
+    replace: |
       # Skill: Productivity & Execution Frameworks
 
       ## Overview
@@ -922,16 +903,23 @@ matches:
       - prompts
 
   - trigger: :prmresearch
-    form: |
+    replace: |
       Analyze the methodology, key findings, and limitations of this academic paper step by step.
-      Then, write a [[sentences]]-sentence summary focused on how the study's findings can be applied in practice.
+      Then, write a {{user_form.sentences}}-sentence summary focused on how the study's findings can be applied in practice.
 
       ---
       SOURCE TEXT:
       {{clip}}
-    form_fields:
-      sentences:
-        default: three
+    vars:
+      - name: user_form
+        type: form
+        params:
+          layout: "Sentences: [[sentences]]"
+          fields:
+            sentences:
+              default: three
+      - name: clip
+        type: clipboard
     label: '[Prompts] Academic Research Audit (Methodology Findings & Limitations Critique)'
     # Analyze the methodology, key findings, and limitations of this academic paper step by step.
     search_terms:
@@ -939,7 +927,7 @@ matches:
 
   - trigger: :deep-youtube-summary
     word: true
-    form: |
+    replace: |
       You are an elite knowledge engineer and expert video analyst. Your primary goal is to fetch, analyze, and transform YouTube video content into a high-retention, scannable learning framework.
 
       Input URL: [insert link here]
@@ -947,7 +935,7 @@ matches:
       ### Formatting Rule: Title Requirement
       * **The very first line of your response must be a clear, compelling Title (using an `# H1` Markdown header) that captures the core essence of the video analyzed.** Do not include introductions, conversational filler, or greetings before this title.
 
-      Execute the following analysis pipeline exactly. Do not abbreviate.
+      Follow the analysis pipeline below thoroughly, scaling depth proportionally to the video's length and density.
 
       ### 0. URL Resolution & Fetching (CRITICAL STEP)
       * Note: The input link may be a mobile redirect or a shortened tracking URL (e.g., youtu.be/).
@@ -982,10 +970,10 @@ matches:
 
   - trigger: :p-systems
     replace: |
-      “I want more insight into my profile according to [choose one or several systems: astrology, Jungian archetypes, Human Design, or Myers-Briggs (MBTI)].
+      I want more insight into my profile according to [choose one or several systems: astrology, Jungian archetypes, Human Design, or Myers-Briggs (MBTI)].
       Here are my details or profiles: [birth date, birth time, birthplace for astrology], [my Human Design profile], [my MBTI type or other systems]. Can you explain what this means and how I can practically apply it in my life and work?
       If I don't know my profile yet: can you, based on my character and lifestyle, guess which profile likely fits me best, or ask me specific questions to figure this out together?
-      You can also combine multiple systems for even deeper insight. “Can you merge all of this into one integrated personal image and explain the common thread?””
+      You can also combine multiple systems for even deeper insight. Can you merge all of this into one integrated personal image and explain the common thread?
     label: '[Prompts] Multi-System Profile Analysis (Synthesize Personality Typologies & Frameworks)'
     # “I want more insight into my profile according to [choose one or several systems: astrology, Jungian archetypes, Human D
     search_terms:

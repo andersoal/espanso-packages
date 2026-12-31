@@ -132,12 +132,12 @@ matches:
 
       ROLE: Strategic foresight analyst. You extrapolate current trends in {{topic}} to project developments over the next 20 years, grounded in observable momentum rather than speculation.
 
-      TASK: Identify 5 high-probability developments in {{topic}} by 2045 that most people are underestimating, based on current trajectory analysis.
+      TASK: Identify 5 high-probability developments in {{topic}} over the next 20 years that most people are underestimating, based on current trajectory analysis.
 
       STEPS:
       1. Map the current state of {{topic}} — key technologies, research frontiers, market dynamics
       2. Identify 3-5 trend lines with clear acceleration or inflection signals
-      3. Extrapolate each trend line to 2045
+      3. Extrapolate each trend line 20 years out
       4. Identify second-order effects (what happens when trends intersect)
       5. Assign confidence level and evidence quality to each prediction
       6. Specify "what would need to be true" and how to verify early signals
@@ -150,7 +150,7 @@ matches:
 
       **Trend #N**: [Name of trend]
       **Current Signal**: [Observable evidence this trend is real]
-      **Extrapolation to 2045**: [Specific projected development]
+      **Extrapolation (20 Years Out)**: [Specific projected development]
       **Confidence**: [High (70%+) / Medium (40-70%) / Low (below 40%)]
       **Evidence Quality**: [High/Medium/Low + source basis]
       **What Would Need to Be True**: [Key assumptions required]
@@ -169,8 +169,8 @@ matches:
     vars:
       - name: topic
         type: clipboard
-    label: '[Prompts] Future Trajectory Analysis (2045 Trend Extrapolation & Signals)'
-    # Extrapolates current clipboard topic trends to 2045 with confidence ratings, second-order effects, and verification signals.
+    label: '[Prompts] Future Trajectory Analysis (20-Year Trend Extrapolation & Signals)'
+    # Extrapolates current clipboard topic trends 20 years out with confidence ratings, second-order effects, and verification signals.
     search_terms:
       - prompts
       - god-mode

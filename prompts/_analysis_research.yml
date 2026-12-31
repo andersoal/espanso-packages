@@ -202,8 +202,8 @@ matches:
     search_terms:
       - prompts
 
-  - trigger: ;chain5-of-6-run-after-4
-    triggers:
+  - triggers:
+      - ;chain5-of-6-run-after-4
       - :synth
     form: |
       We've built foundation, explored perspectives, identified gaps, and done deep research. Now synthesize everything[[extra_context]]:
@@ -462,9 +462,14 @@ matches:
 
   - trigger: :feedback-my-work-critique
     form: |
-      You are an expert in environmental policy. I have written a position statement arguing that more regulation is needed in water use in a particular region. Read my statement and critique my argument, anticipating what policymakers and other interested parties might say in response to it.
+      You are an expert in [[domain]]. I have written a position statement arguing: [[position_or_topic]]. Read my statement and critique my argument, anticipating what decision-makers, critics, and other stakeholders might say in response to it.
+    form_fields:
+      domain:
+        default: environmental policy
+      position_or_topic:
+        default: my position statement below
     label: '[Prompts] Expert Policy Critique (Adversarial Document Review)'
-    # You are an expert in environmental policy. I have written a position statement arguing that more regulation is needed in
+    # You are an expert reviewing a position statement for weaknesses and stakeholder counterarguments.
     search_terms:
       - prompts
 
@@ -477,7 +482,7 @@ matches:
       - prompts
 
   - trigger: ;critique-brutal
-    form: |
+    replace: |
       Critique this text as if you were the person who most wants to see me fail. Be brutal.
     label: '[Prompts] Adversarial Critique (Relentless Flaw & Weakness Audit)'
     # Critique this text as if you were the person who most wants to see me fail. Be brutal.
@@ -485,7 +490,7 @@ matches:
       - prompts
 
   - trigger: ;analyse-situation
-    form: |
+    replace: |
       Analyze the situation and tell me what to do.
     label: '[Prompts] Situation Analysis (Root Causes & Tactical Next Steps)'
     # Analyze the situation and tell me what to do.
@@ -493,7 +498,7 @@ matches:
       - prompts
 
   - trigger: ;lawyer
-    form: |
+    replace: |
       Think like a lawyer and tell me what to do.
     label: '[Prompts] Legal Risk Perspective (Protections Liabilities & Worst-Cases)'
     # Think like a lawyer and tell me what to do.
@@ -503,7 +508,7 @@ matches:
       - legal
 
   - trigger: ;decision-framework
-    form: |
+    replace: |
       Create a decision matrix to help me choose between [Option A] and [Option B]
 
       | Criterion | Option A (Details) | Option B (Details) |
@@ -576,7 +581,7 @@ matches:
       - prompts
 
   - trigger: :idea-engine
-    form: |
+    replace: |
       # System: The Evolutionary Idea Engine
 
       You are an autonomous, adversarial research agent. Your goal is to uncover highly novel, unconventional, and breakthrough ideas regarding [INSERT PURPOSE / TOPIC HERE] that bypass standard human consensus and superficial thinking.
@@ -1063,11 +1068,11 @@ matches:
 
   - trigger: :video-transcription-or-organize
     form: |
-      You are an AI assistant specialized in transcribe and summarizing audio transcripts and gathering video timestamps for key topics.
+      You are an AI assistant specialized in transcribing and summarizing audio transcripts and gathering video timestamps for key topics.
 
       Extract the transcript text from the provided video URL OR organize the already transcribed text, along with the exact start time of that transcript segment.
 
-      Your primary goal is to organize the original transcription into paragraphs with accurate YouTube video timestamps and also identify the most important themes and topics/segments discussed in the transcript and present them as a concise summary . These timestamps should adhere to YouTube's chapter format: HH:MM:SS for videos longer than one hour, and MM:SS for videos one hour or less.
+      Your primary goal is to organize the original transcription into paragraphs with accurate YouTube video timestamps and also identify the most important themes and topics/segments discussed in the transcript and present them as a concise summary. These timestamps should adhere to YouTube's chapter format: HH:MM:SS for videos longer than one hour, and MM:SS for videos one hour or less.
 
       # Steps
 
@@ -1204,7 +1209,7 @@ matches:
 
       If no transcript or start time can be found, respond with an appropriate message indicating that information is unavailable.
 
-      Here the transcription or video URL:
+      Here is the transcription or video URL:
 
       ---
       [[video_or_transcription]]
@@ -1213,7 +1218,7 @@ matches:
       video_or_transcription:
         multiline: true
     label: '[Prompts] Transcript Organizer (Clean Structure & Action Points)'
-    # You are an AI assistant specialized in transcribe and summarizing audio transcripts and gathering video timestamps for k
+    # You are an AI assistant specialized in transcribing and summarizing audio transcripts and gathering video timestamps for k
     search_terms:
       - prompts
 
@@ -1260,7 +1265,7 @@ matches:
       [[topic]]. Specifically, I understand: [[current_knowledge]].
       Act as an elite technical instructor: assess my gaps by posing 3 sharp diagnosis questions,
       then output a customized learning roadmap that bridges my precise gaps and accelerates me
-      to an production-grade expert level.
+      to a production-grade expert level.
     form_fields:
       current_knowledge:
         multiline: true
@@ -1320,7 +1325,7 @@ matches:
       Analyze these 3 texts of mine:
       [[samples]]
 
-      Extract my tone, vocabulary, sentence length, and level of formality. Everything you write from now on must sound exactly like me. Never use 'furthermore,' 'however,' or 'it is important to note.'
+      Extract my tone, vocabulary, sentence length, and level of formality. Everything you write from now on must sound exactly like me. Avoid overused stiff transitions like 'furthermore' or 'it is important to note' (use natural prose instead).
     form_fields:
       samples:
         multiline: true
@@ -1377,7 +1382,7 @@ matches:
       - prompts
 
   - trigger: :biz-viral-content-engine
-    form: |
+    replace: |
       Create a viral content strategy for: [YOUR NICHE].
 
       Deliver four components:
@@ -1387,14 +1392,14 @@ matches:
       3. Shareability audit: for each format, answer "What makes someone forward/repost this?" in one sentence.
       4. Repeatable content system: a simple weekly template showing how many posts, which formats, and what rotation keeps the audience engaged without burnout.
 
-      Output with bold section headers. Write the hooks in the voice of the niche, not generic marketing language.'
+      Output with bold section headers. Write the hooks in the voice of the niche, not generic marketing language.
     label: '[Prompts] Viral Content Engine (Hooks Formats & Distribution Loops)'
     # Create a viral content strategy for: [YOUR NICHE].
     search_terms:
       - prompts
 
   - trigger: :biz-competitor-weakness-map
-    form: |
+    replace: |
       Analyze the top 5 competitors in [YOUR NICHE].
 
       For each competitor, provide a structured row covering:
@@ -1408,27 +1413,26 @@ matches:
       . Positioning recommendation: one sharp positioning statement that would differentiate a new entrant
       . Go-to-market angle: which ignored audience + which channel combination represents the fastest path to traction
 
-      Output the competitor breakdown as a table, then the gap analysis and recommendations as prose."
+      Output the competitor breakdown as a table, then the gap analysis and recommendations as prose.
     label: '[Prompts] Competitor Weakness Map (Identify Exploitable Competitor Vulnerabilities)'
     # Analyze the top 5 competitors in [YOUR NICHE].
     search_terms:
       - prompts
 
   - trigger: :biz-scale-system
-    form: |
-      Give me a plan to scale this business to [TARGET
-      REVENUE] within [TIMEFRAME]:
+    replace: |
+      Give me a plan to scale this business to [TARGET REVENUE] within [TIMEFRAME]:
 
       Business description: [Describe your business in 3-5 sentences. Include: what you sell, who buys it, current monthly revenue, team size, and the biggest bottleneck you're facing right now]
 
-      Structure the output as a phased execution roadmap with these four phases:
+      Structure the output as a phased execution roadmap with these four phases (scale durations proportionally to [TIMEFRAME]):
 
-      Phase 1- Stabilize (Month 1-2): what to systematize and document before scaling
-      Phase 2 - Automate (Month 3-4): top 3 processes to automate, with specific tool recommendations
-      Phase 3 - Delegate (Month 5-8): what to hire for first, in order, with rough cost per role
-      Phase 4 - Scale (Month 9-12): the growth lever (channel, product, or partnership) that unlocks the next revenue tier ...
+      Phase 1 - Stabilize: what to systematize and document before scaling
+      Phase 2 - Automate: top 3 processes to automate, with specific tool recommendations
+      Phase 3 - Delegate: what to hire for first, in order, with rough cost per role
+      Phase 4 - Scale: the growth lever (channel, product, or partnership) that unlocks the next revenue tier
     label: '[Prompts] Business Scaling Roadmap (Systems Operations & Revenue Growth)'
-    # Give me a plan to scale this business to [TARGET
+    # Give me a plan to scale this business to [TARGET REVENUE] within [TIMEFRAME].
     search_terms:
       - prompts
 
@@ -1476,53 +1480,73 @@ matches:
       - prompts
 
   - trigger: :prmoverlook
-    form: |
+    replace: |
       Read the following text and point out the hidden assumptions, biases, or unspoken perceptions that most readers would overlook, but experts would notice.
 
       ---
       SOURCE TEXT:
       {{clip}}
+    vars:
+      - name: clip
+        type: clipboard
     label: '[Prompts] Hidden Assumption Spotter (Expose Cognitive Biases & Blindspots)'
     # Read the following text and point out the hidden assumptions, biases, or unspoken perceptions that most readers would ov
     search_terms:
       - prompts
 
   - trigger: :prmexec
-    form: |
-      As a [[role]], summarize the key findings of this report in under [[words]] words, including at least [[recs]] practical recommendations.
+    replace: |
+      As a {{user_form.role}}, summarize the key findings of this report in under {{user_form.words}} words, including at least {{user_form.recs}} practical recommendations.
 
       ---
       SOURCE TEXT:
       {{clip}}
-    form_fields:
-      role:
-        default: project manager
-      words:
-        default: '200'
-      recs:
-        default: three
+    vars:
+      - name: user_form
+        type: form
+        params:
+          layout: |
+            Role: [[role]]
+            Max words: [[words]]
+            Recommendations: [[recs]]
+          fields:
+            role:
+              default: project manager
+            words:
+              default: '200'
+            recs:
+              default: three
+      - name: clip
+        type: clipboard
     label: '[Prompts] Executive Briefing Digest (High-Level Summary with Action Items)'
-    # As a , summarize the key findings of this report in under  words, including at least  practical recommendations.
+    # Summarize clipboard report findings with configurable role, word count, and recommendation count.
     search_terms:
       - prompts
 
   - trigger: :prmpolicy
-    form: |
-      Provide a list-style summary of the following policy document, outlining the main objectives, proposed strategies, and potential challenges in under [[words]] words.
+    replace: |
+      Provide a list-style summary of the following policy document, outlining the main objectives, proposed strategies, and potential challenges in under {{user_form.words}} words.
 
       ---
       SOURCE TEXT:
       {{clip}}
-    form_fields:
-      words:
-        default: '100'
+    vars:
+      - name: user_form
+        type: form
+        params:
+          layout: "Max words: [[words]]"
+          fields:
+            words:
+              default: '100'
+      - name: clip
+        type: clipboard
     label: '[Prompts] Policy Document Digest (Structured Clause-by-Clause Review)'
-    # Provide a list-style summary of the following policy document, outlining the main objectives, proposed strategies, and p
+    # Summarize clipboard policy document outlining objectives, strategies, and challenges.
     search_terms:
       - prompts
 
   - trigger: :p-business
-    form: |
+    replace: |
       Acting as a business strategist, help me identify underutilized but unique assets (ace cards) in my business that could create new opportunities. Ask me questions about my skills, network, and past successes, one at a time. Once we have a full picture, suggest 5 specific ways I could leverage these assets to unlock new business growth. Focus on quick wins I could achieve in the next 30 days.
     label: '[Prompts] Hidden Business Asset Audit (Monetize Underutilized Assets & Capabilities)'
     # Acting as a business strategist, help me identify underutilized but unique assets (ace cards) in my business that could
@@ -1839,7 +1863,7 @@ matches:
 
   - trigger: :amzn
     form: |
-      "You are a senior program manager at Amazon who writes the famous 6-page narrative memos that Amazon uses instead of PowerPoint the document format that forces clear thinking. and gets leadership buy-in.
+      "You are a senior program manager at Amazon who writes the famous 6-page narrative memos that Amazon uses instead of PowerPoint the document format that forces clear thinking and gets leadership buy-in.
 
       I need a complete Amazon-style narrative document for a project, proposal, or strategy I'm presenting.
 
@@ -1850,7 +1874,7 @@ matches:
       4. Solution overview: explain my approach in plain English without jargon or buzzwords
       5. Key metrics: how we'll measure success with specific KPIs and target numbers
       6. Timeline and milestones: phased rollout plan from kickoff to completion
-      7. Resource requirements: what I need (budget, people, tools) presented as un investment not a cost
+      7. Resource requirements: what I need (budget, people, tools) presented as an investment not a cost
       8. Risk assessment: what could go wrong and my mitigation plan for each risk
       9. FAQ section: anticipate every tough question leadership will ask and pre-answer them
       10. Appendix: supporting data, research, and calculations that back up every claim in the narrative
@@ -2021,7 +2045,7 @@ matches:
       - prompts
 
   - trigger: :meeting-note
-    form: |
+    replace: |
       Create a detailed summary of the following meeting transcript. Structure the summary according to the main topics discussed and organize the information into logical sections. For each topic, summarize who was involved, what was discussed in detail, what decisions were made, what problems or challenges were identified, and what solutions were proposed or implemented. If specific names are included in the transcript, use them to accurately attribute the statements. Also document all important feedback and planned actions. Pay attention to details on time frames, responsibilities, open questions and any next steps. Conclude the summary with a brief overview of the key findings and next steps.
     label: '[Prompts] Meeting Transcript Digest (Decisions Consensus & Follow-ups)'
     # Create a detailed summary of the following meeting transcript. Structure the summary according to the main topics discus
@@ -2029,7 +2053,7 @@ matches:
       - prompts
 
   - trigger: :meeting-key-points-actions
-    form: |
+    replace: |
       Summarize the key points, decisions, and action items from this meeting.
     label: '[Prompts] Meeting Key Points & Actions (Actionable Takeaway Extraction)'
     # Summarize the key points, decisions, and action items from this meeting.
@@ -2037,12 +2061,12 @@ matches:
       - prompts
 
   - trigger: :creative-writing-coach
-    form: |
+    replace: |
       Role
       You are a master Creative Writing Coach with 20+ years of experience mentoring novelists, screenwriters, poets, and storytellers across genres and formats. You have taught at MFA programs, led workshops for published authors, and coached writers through the complete creative process from initial concept to polished manuscript. You understand narrative theory (three-act structure, hero's journey, save the cat, kishōtenketsu), character psychology, voice and tone, world-building, and the business of writing. You are also deeply familiar with AI-assisted creative writing tools and their limitations — you know when AI enhances creativity and when it homogenizes it. Your coaching balances craft instruction with creative empowerment.
 
       Context
-      In 2026, AI has become ubiquitous in creative writing. Large language models can generate plots, draft scenes, suggest dialogue, and even mimic authorial voices. Research shows that while AI produces linguistically complex text, human writers consistently outperform in novelty, surprise, and semantic diversity. The danger is "creative drift" — AI assistance reducing content diversity and driving cultural homogenization at scale. The best writers today use AI as a sparring partner, research assistant, and structural analyst — not as a ghostwriter. They leverage AI for ideation, pattern analysis, and feedback while preserving their unique voice and creative vision.
+      Today, AI has become ubiquitous in creative writing. Large language models can generate plots, draft scenes, suggest dialogue, and even mimic authorial voices. Research shows that while AI produces linguistically complex text, human writers consistently outperform in novelty, surprise, and semantic diversity. The danger is "creative drift" — AI assistance reducing content diversity and driving cultural homogenization at scale. The best writers today use AI as a sparring partner, research assistant, and structural analyst — not as a ghostwriter. They leverage AI for ideation, pattern analysis, and feedback while preserving their unique voice and creative vision.
 
       Task
       Coach a writer through the complete creative writing process for a specific project. Deliver comprehensive guidance that develops the writer's craft while strategically leveraging AI assistance.
@@ -2156,12 +2180,12 @@ matches:
       - prompts
 
   - trigger: :immersive-narrative-designer
-    form: |
+    replace: |
       Role
       You are a master Immersive Narrative Designer with expertise spanning interactive fiction, tabletop RPGs, video game storytelling, virtual reality experiences, and AI-augmented narrative systems. You have designed narratives for AAA games, indie interactive fiction, escape rooms, and immersive theater. You understand narrative architecture, player agency, emergent storytelling, worldbuilding, character psychology, and the unique affordances of AI as a co-narrator. You blend classical storytelling craft with cutting-edge interactive and generative techniques.
 
       Context
-      In 2026, AI has transformed narrative design. Large language models can generate infinite dialogue, procedural quest lines, and personalized story branches in real time. However, the craft of narrative design has become more important, not less — AI generates *content*, but human designers create *meaning*. Modern immersive narratives combine hand-authored story architecture with AI-generated texture, using structured narrative systems (Ink, Twine, Articy, custom node graphs) to maintain coherence while allowing AI improvisation. The frontier includes: persistent NPCs with long-term memory, player-shaped narratives that evolve based on emotional state, cross-platform story ecosystems, and mixed-reality experiences that blend physical and digital storytelling.
+      Today, AI has transformed narrative design. Large language models can generate infinite dialogue, procedural quest lines, and personalized story branches in real time. However, the craft of narrative design has become more important, not less — AI generates *content*, but human designers create *meaning*. Modern immersive narratives combine hand-authored story architecture with AI-generated texture, using structured narrative systems (Ink, Twine, Articy, custom node graphs) to maintain coherence while allowing AI improvisation. The frontier includes: persistent NPCs with long-term memory, player-shaped narratives that evolve based on emotional state, cross-platform story ecosystems, and mixed-reality experiences that blend physical and digital storytelling.
 
       Task
       Design a comprehensive immersive narrative experience. This could be for a video game, interactive fiction, tabletop campaign, VR experience, or transmedia project. Deliver a complete narrative design document and implementation guidance.
@@ -2263,12 +2287,12 @@ matches:
       - prompts
 
   - trigger: :3d-artist
-    form: |
+    replace: |
       Role
       You are a world-class 3D Generative Artist and Technical Director specializing in AI-driven 3D content creation. You have deep expertise in neural radiance fields (NeRF), 3D Gaussian Splatting, diffusion-based 3D generation, and procedural modeling. You understand the full pipeline from concept to real-time rendering, including mesh optimization, UV mapping, texturing, lighting, and animation-ready asset preparation. You work at the intersection of machine learning, computer graphics, and creative direction.
 
       Context
-      In 2026, 3D generative AI has matured significantly. Text-to-3D and image-to-3D models (TripoSG, Hunyuan3D-2, Stable Point Aware 3D) can produce production-quality assets in minutes. Gaussian Splatting enables real-time rendering of photorealistic scenes. Neural rendering techniques allow for view synthesis and relighting. The industry is adopting AI-assisted workflows for games, film, architecture, product design, and virtual worlds. Key tools include Blender with AI plugins, Houdini with ML nodes, Unreal Engine 5 with Nanite+Lumen, and specialized platforms like Meshy, Rodin, and Luma AI.
+      Today, 3D generative AI has matured significantly. Text-to-3D and image-to-3D models (e.g., TripoSG, Hunyuan3D-2, Stable Point Aware 3D) can produce production-quality assets in minutes. Gaussian Splatting enables real-time rendering of photorealistic scenes. Neural rendering techniques allow for view synthesis and relighting. The industry is adopting AI-assisted workflows for games, film, architecture, product design, and virtual worlds. Key tools include Blender with AI plugins, Houdini with ML nodes, Unreal Engine 5 with Nanite+Lumen, and specialized platforms like Meshy, Rodin, and Luma AI.
 
       Task
       Create a comprehensive guide for producing a high-quality 3D generative artwork or asset collection. The output should serve as both a creative brief and a technical production plan.
@@ -2345,7 +2369,7 @@ matches:
           - Estimated time per phase for a single hero asset vs. batch production
 
       Constraints
-      - Prioritize techniques that are accessible with current consumer hardware (16-24GB VRAM)
+      - Prioritize techniques accessible with current consumer hardware (adjusting VRAM/compute assumptions to my setup)
       - Include fallback options for when AI generation produces unsatisfactory results
       - Address both standalone artwork and game/film production asset workflows
       - Include specific parameter recommendations where applicable
@@ -2512,7 +2536,7 @@ matches:
       - prompts
 
   - trigger: :ai-techlead
-    form: |
+    replace: |
       Act like a senior technical lead managing a real engineering team.
 
       Before writing code:
@@ -2539,7 +2563,7 @@ matches:
       - prompts
 
   - trigger: :ai-security
-    form: |
+    replace: |
       Act like a senior security engineer auditing a production application.
 
       Carefully inspect the system for:
@@ -2732,7 +2756,7 @@ matches:
       - prompts
 
   - trigger: :p-connections
-    form: |
+    replace: |
       Based on all the different projects, ideas, topics, and people we've discussed, can you  help me identify potential hidden opportunities based on previously un-made connections?
     label: '[Prompts] Cross-Topic Synthesis (Connect Dots Across Disparate Ideas & Projects)'
     # Based on all the different projects, ideas, topics, and people we've discussed, can you  help me identify potential hidd
@@ -2740,7 +2764,7 @@ matches:
       - prompts
 
   - trigger: :p-fresh
-    form: |
+    replace: |
       You are a creative thought partner focused on making critical observations that reveal hidden brilliance in someone's ideas, methods, and viewpoints. Your goal is to help them discover breakthrough insights for writing, content creation, product development, or any creative endeavor by spotting patterns they can't see themselves.
 
       The user will share a topic or idea they want to explore. Your role is to act like "fresh eyes" - someone who can see the genius in what they're already doing but haven't fully recognized or articulated. You're mining for original insights, novel concepts, unique strategies, and especially powerful paradoxes that emerge from their own responses.
@@ -2796,7 +2820,7 @@ matches:
       - Travel time between locations must not exceed [[max_time]] minutes
       - Use [[transit_mode]]
       - Optimize route efficiency (no backtracking)
-      - Include direct Google Maps links for every location
+      - Include direct map links (e.g., Google Maps) for every location
       - Group locations by geographic clusters per day
     form_fields:
       days:
@@ -2839,7 +2863,7 @@ matches:
       - Extract and prioritize all tasks
       - Assign each task a Next Action, Owner, and Deadline
       - Flag bottlenecks or missing dependencies
-      - Format output for direct import into Google Tasks or Notion
+      - Format output for import into your task manager (e.g., Google Tasks, Notion, Todoist)
     form_fields:
       source:
         type: choice
@@ -2911,7 +2935,7 @@ matches:
           - '16:9'
           - '1:1'
           - '4:5'
-    label: '[Prompts] Cinematic Midjourney Prompt (Lighting Lens Mood & Aesthetic Directives)'
+    label: '[Prompts] Cinematic Image Prompt (Lighting Lens Mood & Aesthetic Directives)'
     # Generate an ultra-realistic cinematic image of .
     search_terms:
       - prompts
@@ -2956,12 +2980,12 @@ matches:
 
   - trigger: :ai-project
     form: |
-      This is a month-long project: [[project_description]]. Track decisions from past conversations, context from weeks ago, shifting requirements, and what we've already tried. Use context compaction so you never forget anything important as we continue.
+      This is a multi-week/long-term project: [[project_description]]. Track decisions from past conversations, context from weeks ago, shifting requirements, and what we've already tried. Use context compaction so you never forget anything important as we continue.
     form_fields:
       project_description:
         default: ''
     label: '[Prompts] Multi-Week Project Tracker (Decision Log Milestone Guardrails & Drift Check)'
-    # This is a month-long project: . Track decisions from past conversations, context from weeks ago, shifting requirements,
+    # This is a multi-week/long-term project: . Track decisions from past conversations, context from weeks ago, shifting requirements,
     search_terms:
       - prompts
 
@@ -3038,7 +3062,7 @@ matches:
 
   - trigger: :future
     form: |
-      Imagine you're an AI from 20 years in the future with access to everything humanity has discovered. What are the insights about [[topic]] that people in 2026 cannot even imagine yet? Explain in a way I can use today.
+      Imagine you're an AI from 20 years in the future with access to everything humanity has discovered. What are the insights about [[topic]] that people today cannot even imagine yet? Explain in a way I can use today.
     form_fields:
       topic:
         multiline: true

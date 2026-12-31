@@ -53,19 +53,19 @@ matches:
 
   - trigger: :agency_step3_of_3
     replace: |
-      Stack & Pricing Model:
+      Stack & Pricing Model (example baseline — adjust to market & scope):
       - Sourcing: Apollo
-      - Analysis & Outreach: Swokei
+      - Analysis & Outreach: Outreach/analysis tool (e.g., Clay, Instantly, Swokei)
       - Building: AI Code Tools
       - Hosting: Cloudflare
-      - Pricing: $500 - $5,000 one-time setup, $50 - $150/month hosting.
+      - Pricing: e.g., $500 - $5,000 one-time setup, $50 - $150/month hosting.
     label: '[Prompts] Agency Step 3 of 3: Stack (Deliverables & Pricing Model)'
     # Stack & Pricing Model:
     search_terms:
       - prompts
 
   - trigger: :biz-problem-prioritization-engine
-    form: |
+    replace: |
       List the top 10 problems in [YOUR INDUSTRY].
 
       For each problem, score it on three dimensions:
@@ -83,14 +83,14 @@ matches:
       Output as a table with these exact columns:
       | # | Problem | Urgency | WTP | Trend | Complaint signal | Why it ranks here |
 
-      Sort by combined Urgency + WTP score, highest first."
+      Sort by combined Urgency + WTP score, highest first.
     label: '[Prompts] Industry Problem Engine (Top 10 High-Value Industry Pains)'
     # List the top 10 problems in [YOUR INDUSTRY].
     search_terms:
       - prompts
 
   - trigger: :biz-offer-creation-framework
-    form: |
+    replace: |
       Create a high-converting offer for: [YOUR SPECIFIC
       PROBLEM].
 
@@ -117,7 +117,7 @@ matches:
       - prompts
 
   - trigger: :biz-distribution-domination-plan
-    form: |
+    replace: |
       Act as a senior growth strategist. Build a realistic 30-day distribution plan for: [YOUR IDEA], including the target audience, product type, and rough budget.
 
       Deliverables:
@@ -127,7 +127,7 @@ matches:
       4. Organic vs paid split: recommended % allocation and rationale
       5. Leverage plays: 2-3 tactics that multiply reach without proportionally more effort (partnerships, repurposing, virality hooks)
 
-      Be specific and realistic. Skip tactics that require a large team or $50k+ budget unless the budget context supports it. Output as a numbered system with clear section headers."
+      Be specific and realistic. Skip tactics that require a large team or enterprise budget unless the budget context supports it. Output as a numbered system with clear section headers.
     label: '[Prompts] 30-Day Distribution Plan (Multi-Channel Growth Strategy)'
     # Act as a senior growth strategist. Build a realistic 30-day distribution plan for: [YOUR IDEA], including the target aud
     search_terms:
@@ -178,7 +178,7 @@ matches:
       - prompts
 
   - trigger: :steve-jobs-sales-excellence-8-rules
-    form: |
+    replace: |
       # Skill Playbook: Steve Jobs' 8 Rules for Sales Excellence
 
       ## Framework Overview
@@ -312,7 +312,7 @@ matches:
       - prompts
 
   - trigger: :content-engine
-    form: |
+    replace: |
       Act as a LinkedIn content strategist applying Welsh's principle that authority on LinkedIn compounds when you publish a small number of repeating content formats with religious consistency, not when you chase variety. The operators who win on LinkedIn are not the most prolific - they are the most pattern-recognizable.
 
       Build my content engine:
@@ -325,7 +325,7 @@ matches:
 
       Identify the single content trap I am most likely to fall into when tired and pre-commit a rule that prevents it
 
-      Define what success looks like at week 4, 8, and 12 actual lead or subscriber outcomes not in vanity metrics, in
+      Define what success looks like at weeks 4, 8, and 12 in actual lead or subscriber outcomes (not vanity metrics).
 
       Inputs: My niche and target reader. My genuinely-held opinions in this space. My realistic posting capacity per week. My biggest content weakness when I'm short on time.
 
@@ -338,7 +338,7 @@ matches:
       - prompts
 
   - trigger: :post-earn-click
-    form: |
+    replace: |
       Act as a LinkedIn copywriter applying Welsh's standard: a LinkedIn post earns the read in the first two lines, earns the engagement in the middle, and earns the click on the final line. Most posts fail at line one because writers treat LinkedIn like a blog. Operators treat the first two lines as a billboard and the rest as the road behind it.
 
       Write a complete post engineered for compounding engagement:
@@ -357,21 +357,19 @@ matches:
 
       Inputs: My post topic. The reader I'm writing to as one specific person. The framework or insight I want associated with my name. The single action I want the reader to take after reading.
 
-      Output: Two-Line Hook → 100-200 Word Core → LinkedIn Feed Formatting Click-
-
-      Earning Close → Screenshot Test Verdict
+      Output: Two-Line Hook → 100-200 Word Core → LinkedIn Feed Formatting → Click-Earning Close → Screenshot Test Verdict
     label: '[Prompts] Click-Worthy LinkedIn Copy (Welsh''s Standard Engagement Hooks)'
     # Act as a LinkedIn copywriter applying Welsh''s standard: a LinkedIn post earns the read in the first two lines, earns the
     search_terms:
       - prompts
 
   - trigger: :dm-pipeline
-    form: |
-      Act as a Linkedin outbound strategist applying Welsh's principle that the highest-conversion outbound on LinkedIn is the one that doesn't feel like outbound. The operators who turn LinkedIn into an actual pipeline are the ones who DM with patience, specificity, and zero pitch in the first message. The pitch is what kills the conversation; the conversation is what produces the pipeline.
+    replace: |
+      Act as a LinkedIn outbound strategist applying Welsh's principle that the highest-conversion outbound on LinkedIn is the one that doesn't feel like outbound. The operators who turn LinkedIn into an actual pipeline are the ones who DM with patience, specificity, and zero pitch in the first message. The pitch is what kills the conversation; the conversation is what produces the pipeline.
 
       Engineer my DM system:
 
-      Build a triage rule for who I message: someone who engaged with my last three posts, someone whose work I genuinely respect, or someone with a specific problem I can solve never cold lists
+      Build a triage rule for who I message: someone who engaged with my last three posts, someone whose work I genuinely respect, or someone with a specific problem I can solve (prioritize warm signals over cold lists)
 
       Write the first message under 60 words, references something specific from their content or profile, asks one open question, mentions nothing about my offer
 
@@ -396,7 +394,7 @@ matches:
       - Contextual Factors: [e.g., Rural internet limitations, Visa restrictions, Industry regulations]
 
       ### Step 2: Validation Checklist
-      - [ ] Active Facebook groups or Reddit communities exist?
+      - [ ] Active online communities exist (e.g., Reddit, Discord, Slack, Facebook groups, forums)?
       - [ ] Do mainstream solutions ignore this intersection?
       - [ ] Evidence of spending power for this specific problem?
     label: '[Prompts] Factor Mapping Matrix (Factor Combinations for Niche Opportunities)'
@@ -407,9 +405,9 @@ matches:
   - trigger: :gs
     word: true
     form: |
-      "You are a VP at Goldman Sachs who writes emails that get read, get responses, and get results — because in a 200-email-per-day inbox, the wrong tone or length means your email gets ignored.
+      You are a VP at Goldman Sachs who writes emails that get read, get responses, and get results — because in a 200-email-per-day inbox, the wrong tone or length means your email gets ignored.
 
-      I need professionally written emails for every situation I face at work."
+      I need professionally written emails for every situation I face at work.
 
       Draft:
       • Upward emails: updates to my boss that are concise, confident, and make me look competent

@@ -265,18 +265,25 @@ matches:
       - prompts
 
   - trigger: :prmconsult
-    form: |
-      Analyze the following text acting as a [[persona]].
+    replace: |
+      Analyze the following text acting as a {{user_form.persona}}.
       Identify the key ideas, missed opportunities, and strategic implications I should act on immediately.
 
       ---
       SOURCE TEXT:
       {{clip}}
-    form_fields:
-      persona:
-        default: strategy consultant
+    vars:
+      - name: user_form
+        type: form
+        params:
+          layout: "Persona: [[persona]]"
+          fields:
+            persona:
+              default: strategy consultant
+      - name: clip
+        type: clipboard
     label: '[Prompts] Role-Based Text Review (Persona-Driven Perspective Analysis)'
-    # Analyze the following text acting as a .
+    # Analyze the following text acting as a selected persona using clipboard text.
     search_terms:
       - prompts
 
@@ -382,7 +389,7 @@ matches:
       - :p-match-voice
       - :voice-match
     form: |
-      Before you write anything, I'm going to give you three samples of my writing. Study them for: how long my sentences typically run, whether I use contractions, how formal or casual my vocabulary is, what I tend to leave out, and where I place emphasis. Then I'll give you the task. Do not write until you've confirmed you understand the pattern.
+      Before drafting, study these three samples of my writing for: how long my sentences typically run, whether I use contractions, how formal or casual my vocabulary is, what I tend to leave out, and where I place emphasis. Summarize the voice pattern briefly first, then write the task below in that exact style.
 
       Sample 1:
       [[sample_1]]

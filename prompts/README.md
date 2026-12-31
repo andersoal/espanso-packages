@@ -434,7 +434,7 @@ A collection of targeted prompt structures designed to break default, low-value 
 
 - **Triggers**: `:p-expert-prompt-creator`, `:expert-prompt-creator`, `:prompt-creator`
 - **Label**: `[Prompts] Expert Prompt Creator (Iterative Prompt Formulation Engine)`
-- **Purpose**: Interactive meta-prompt that instructs ChatGPT to act as an expert prompt creator. Follows an iterative refinement protocol returning a generated first-person prompt (`>`), 3 concise additions (`[A]`, `[B]`, `[C]`), and 3 targeted questions to incrementally refine the prompt to perfection.
+- **Purpose**: Hardened, model-agnostic meta-prompt for designing, refining, and debugging LLM prompts in meta-mode only. Supports greenfield drafts, Refactor/Debug diagnosis, syntax separation (`[TBD: ...]`, `{{variable}}`, XML delimiters), inline `[CONFLICT]` preservation, edit-and-prune revisions, and verification commands (`test` cold-start audit, `finalize` readiness gate, `reset`). Uses `force_clipboard: true` for reliable injection.
 
 ### Prompt Master (Comprehensive AI Prompt Engineering System)
 
